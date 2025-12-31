@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas 2026</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,#3a0ca3,#7209b7,#f72585);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* ❄️ Snow */
+.snow{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  background:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+  background-size:40px 40px,70px 70px;
+  animation:snow 12s linear infinite;
+  opacity:.4;
+}
+
+@keyframes snow{
+  to{background-position:0 600px,0 800px;}
+}
+
+/* 💕 Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear forwards;
+}
+
+@keyframes float{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* 📦 Card */
+.card{
+  background:#fff;
+  width:350px;
+  border-radius:25px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+  animation:pop .8s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.hidden{display:none}
+
+/* 🔐 Page 1 */
+.year{
+  background:linear-gradient(135deg,#f72585,#7209b7);
+  color:#fff;
+  padding:8px 25px;
+  border-radius:30px;
+  display:inline-block;
+  margin-bottom:15px;
+}
+
+.tree{font-size:60px;margin:10px 0}
+
+h2{
+  color:#7209b7;
+  margin-bottom:5px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:20px;
+  border:2px solid #ddd;
+  margin:15px 0;
+  outline:none;
+  text-align:center;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#f72585,#7209b7);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{transform:scale(1.05)}
+
+/* 🖼️ Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
+  margin:15px 0;
+}
+
+.media{
+  border-radius:15px;
+  overflow:hidden;
+  animation:fade .8s forwards;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.8)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.media img,
+.media video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* 💌 Message */
+.message{
+  font-size:16px;
+  line-height:1.8;
+  color:#444;
+  margin:15px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="snow"></div>
+
+<!-- 🔐 Page 1 -->
+<div class="card" id="page1">
+  <div class="year">2026</div>
+  <div class="tree">🎄</div>
+  <h2>Christmas</h2>
+  <p>enter password</p>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="playSound(); unlock()">🔓 unlock</button>
+</div>
+
+<!-- 🖼️ Page 2 -->
+<div class="card hidden" id="page2">
+  <h2>Our Memories 💕</h2>
+
+  <div class="gallery">
+    <div class="media"><img src="images/WhatsApp Image 2025-12-31 at 3.36.19 PM.jpeg"></div>
+    <div class="media"><video src="images/WhatsApp Video 2025-12-31 at 3.36.34 PM.mp4" controls></video></div>
+    <div class="media"><img src="images/WhatsApp Image 2025-12-31 at 3.36.34 PM (1).jpeg"></div>
+    <div class="media"><video src="images/WhatsApp Video 2025-12-31 at 3.36.41 PM.mp4" controls></video></div>
+    <div class="media"><img src="images/WhatsApp Image 2025-12-31 at 3.36.34 PM.jpeg"></div>
+        <div class="media"><video src="images/WhatsApp Video 2025-12-31 at 3.54.19 PM.mp4" controls></video></div>
+
+  </div>
+
+  <button onclick="playSound(); nextPage()">➡️ التالي</button>
+</div>
+
+<!-- 💌 Page 3 -->
+<div class="card hidden" id="page3">
+  <h2>Welcome 2026 "Katkotaaa" ✨</h2>
+
+  <div class="message" id="message"></div>
+
+  <button onclick="playSound(); back()">🔄 العودة للبداية</button>
+</div>
+
+<!-- 🔊 صوت الزرار مباشر من الإنترنت -->
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+<script>
+const correctPass = "10/2/2005";
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+
+// تشغيل صوت الزرار
+function playSound(){
+  const audio = document.getElementById("clickSound");
+  audio.currentTime = 0;
+  audio.play();
+}
+
+// فتح الصفحة الثانية
+function unlock(){
+  const p = document.getElementById("pass").value;
+  if(p === correctPass){
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+  }else{
+    alert("غلط يا كتكوت 😌");
+  }
+}
+
+// الانتقال للصفحة الثالثة مع typing effect
+function nextPage(){
+  page2.classList.add("hidden");
+  page3.classList.remove("hidden");
+  typeMessage();
+}
+
+// العودة للصفحة الأولى
+function back(){
+  page3.classList.add("hidden");
+  page1.classList.remove("hidden");
+}
+
+/* 💕 Hearts generator */
+setInterval(()=>{
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* ✨ Typing effect الصفحة الأخيرة */
+function typeMessage(){
+  const msg = `سنة جديدة بتبدأ  
+ومعاها أمنية واحدة بس…  
+نفضل سوا مهما الدنيا لفّت بينا 💙  
+وكل سنة وانتي أجمل صدفة في حياتي 🎄💕`;
+  
+  const el = document.getElementById("message");
+  el.innerHTML = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    el.innerHTML += msg.charAt(i);
+    i++;
+    if(i >= msg.length) clearInterval(interval);
+  }, 50); // سرعة ظهور كل حرف
+}
+</script>
+
+</body>
+</html>
